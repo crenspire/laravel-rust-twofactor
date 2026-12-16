@@ -1,0 +1,35 @@
+{# The login challenge. It receives no data. Post code, or recovery_code, to /two-factor-challenge.
+   Override it in resources/views/vendor/twofactor/challenge.html. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Two-factor authentication</title>
+</head>
+<body>
+<main>
+    <h1>Two-factor authentication</h1>
+    <p>Please confirm access to your account by entering the authentication code provided by your authenticator application, or one of your emergency recovery codes.</p>
+
+    <form method="POST" action="/two-factor-challenge">
+        {{ csrf_field() }}
+
+        <div>
+            <label for="code">Code</label>
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" autofocus>
+            {% if error("code") %}<p role="alert">{{ error("code") }}</p>{% endif %}
+        </div>
+
+        <details{% if error("recovery_code") %} open{% endif %}>
+            <summary>Use a recovery code</summary>
+            <label for="recovery_code">Recovery code</label>
+            <input id="recovery_code" name="recovery_code" type="text" autocomplete="off">
+            {% if error("recovery_code") %}<p role="alert">{{ error("recovery_code") }}</p>{% endif %}
+        </details>
+
+        <button type="submit">Log in</button>
+    </form>
+</main>
+</body>
+</html>
