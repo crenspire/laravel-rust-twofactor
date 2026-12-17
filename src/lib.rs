@@ -22,7 +22,7 @@
 //! })
 //! ```
 //!
-//! This crate targets Laravel Rust 0.3, which is in beta, and may need changes when the framework
+//! This crate targets Laravel Rust 0.4, which is in beta, and may need changes when the framework
 //! releases breaking changes.
 
 #![warn(missing_docs)]

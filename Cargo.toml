@@ -1,6 +1,6 @@
 [package]
 name = "crenspire-twofactor"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -21,7 +21,7 @@ features = ["laravel-rust/database-sqlite"]
 name = "crenspire_twofactor"
 
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false, features = ["database"] }
+laravel-rust = { version = "0.4", default-features = false, features = ["database"] }
 data-encoding = "2"
 getrandom = "0.4"
 hmac = "0.13"
@@ -32,5 +32,5 @@ subtle = "2"
 thiserror = "2"
 
 [dev-dependencies]
-laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite", "minijinja"] }
+laravel-rust = { version = "0.4", default-features = false, features = ["database-sqlite", "minijinja"] }
 serde_json = "1"
